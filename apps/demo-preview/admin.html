@@ -816,13 +816,13 @@
                 <svg viewBox="0 0 28 28" width="24" height="24" fill="none"><rect width="28" height="28" rx="7" fill="#FFFFFF"/><path d="M9 20V8h5.2a3.8 3.8 0 0 1 3.8 3.8c0 1.6-.9 3-2.3 3.6L19 20h-3.2l-2.8-4.2H11.8V20H9zm2.8-6.6h2.4a1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6h-2.4v3.2z" fill="#0B0D0F"/></svg>
                 <div>
                     <div style="font-size:15px; font-weight:900; color:var(--text-primary); line-height:1.1;">RideDriveAhead</div>
-                    <div style="font-size:10px; font-weight:700; color:var(--text-muted);">Command Center</div>
+                    <div style="font-size:10px; font-weight:700; color:var(--text-muted);">Operations Desk</div>
                 </div>
             </div>
-            <span class="brand-tag">v2.4 Enterprise</span>
+            <span class="brand-tag">Operations</span>
             <div class="telemetry-ticker">
                 <span class="pulse-green"></span>
-                <span>DISPATCH ENGINE: ONLINE · 24ms · AWS HYD-1</span>
+                <span>DISPATCH STATUS: ONLINE · LIVE</span>
             </div>
         </div>
 
@@ -858,7 +858,6 @@
                     <option value="/app">Rider App (PWA)</option>
                     <option value="/driver-app">Driver App (PWA)</option>
                     <option value="/driver">Captain Web Portal</option>
-                    <option value="/showcase">Luxury Showcase</option>
                 </select>
             </div>
 
@@ -1037,7 +1036,7 @@
                 <div class="view-header-strip">
                     <div class="view-title-block">
                         <h1>Command Center Executive Overview</h1>
-                        <p>Real-time platform telemetry across all 7 mobility tiers, rental hubs, and incident response.</p>
+                        <p>Live operations overview across all mobility tiers, rental hubs, and safety incidents.</p>
                     </div>
                     <button class="btn-action-neutral" onclick="refreshPlatformMetrics()">
                         ⟳ Refresh Live Telemetry
@@ -1131,7 +1130,7 @@
                 <div class="data-table-container">
                     <div class="table-toolbar-bar">
                         <span style="font-size:14px; font-weight:800; color:var(--text-primary);">Real-Time Platform Activity Stream</span>
-                        <span class="font-mono" style="font-size:11px; color:var(--accent);">Live Telemetry Polling (1s)</span>
+                        <span class="font-mono" style="font-size:11px; color:var(--accent);">Live Activity Feed</span>
                     </div>
                     <table class="admin-data-table">
                         <thead>
@@ -1897,11 +1896,11 @@
             <div class="admin-view-panel" id="view-audit">
                 <div class="view-header-strip">
                     <div class="view-title-block">
-                        <h1>Platform Audit Vault & Security Logs</h1>
-                        <p>Immutable cryptographically sequenced trail of all administrative actions, overrides and escalations.</p>
+                        <h1>Audit Logs & Security History</h1>
+                        <p>Complete record of all administrative actions, overrides, and escalations.</p>
                     </div>
                     <button class="btn-action-neutral" onclick="exportAuditVault()">
-                        Export Audit Vault (CSV)
+                        Export Audit Logs (CSV)
                     </button>
                 </div>
 
@@ -2576,7 +2575,7 @@
         }
 
         function exportAuditVault() {
-            showAdminToast('Exporting cryptographic audit vault (CSV formatted)...');
+            showAdminToast('Exporting audit logs (CSV)...');
         }
 
         function handleGlobalSearch(e) {

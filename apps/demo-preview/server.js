@@ -687,29 +687,7 @@ const requestHandler = async (req, res) => {
     return;
   }
 
-  // 3. MASTER ECOSYSTEM SHOWCASE (EXACT POSTER VIEW: /showcase or /hub)
-  if (pathname === '/showcase' || pathname === '/showcase.html' || pathname === '/hub' || pathname === '/hub.html') {
-    const showcasePath = path.join(__dirname, 'showcase.html');
-    if (fs.existsSync(showcasePath)) {
-      fs.readFile(showcasePath, 'utf8', (err, data) => {
-        if (err) {
-          res.writeHead(500, { 'Content-Type': 'text/plain' });
-          res.end('Error loading showcase: ' + err.message);
-          return;
-        }
-        res.writeHead(200, {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
-          'Pragma': 'no-cache',
-          'Expires': '0'
-        });
-        res.end(data);
-      });
-      return;
-    }
-  }
-
-  // 4. CUSTOMER WEB (ridedriveahead.com or / or /customer or /index.html)
+  // 3. CUSTOMER WEB (ridedriveahead.com or / or /customer or /index.html)
   if (pathname === '/' || pathname === '/customer' || pathname === '/customer.html' || pathname === '/index.html' || (host.startsWith('customer.') && (pathname === '/' || pathname === '/index.html'))) {
     const htmlPath = path.join(__dirname, 'index.html');
     fs.readFile(htmlPath, 'utf8', (err, data) => {
